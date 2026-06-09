@@ -27,6 +27,10 @@ versions/               Snapshots of major iterations (v00, v01, v02, …)
 - **Lifestyle gallery** — frosted-glass tab strip, atmospheric hero with parallax background-position, three detail cards, four-step process timeline
 - **Frosted-glass nav + side panels** — `backdrop-filter: blur()` on a fixed pill nav and three sticky side cards (chapters / live stats / reserve)
 
+## Live deployment
+
+Auto-deployed to **[campingbox.netlify.app](https://campingbox.netlify.app/)** via Netlify — every push to `main` triggers a redeploy.
+
 ## Iterations
 
 See `versions/` for snapshots:
@@ -34,7 +38,8 @@ See `versions/` for snapshots:
 - `v00` — initial release (with Hero section)
 - `v01` — removed Hero, added Finish swatches, NT$ pricing
 - `v02` — Lifestyle Gallery + 3D isometric dimension diagram
-- (current `index.html`) — process strip + cleaner spec block
+- `v03` — first-load UX: non-blocking loader pill + `nearestLoaded()` fallback
+- (current `index.html`) — same as v03
 
 ## Credits
 
