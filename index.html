@@ -429,45 +429,59 @@ img { max-width: 100%; display: block; }
   mix-blend-mode: normal;
 }
 
-/* loader overlay */
-.loader {
-  position: absolute; inset: 0;
-  display: grid; place-items: center;
-  background: rgba(8,7,10,0.7);
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-  z-index: 5;
-  transition: opacity .5s var(--easing);
-}
-.loader.hide { opacity: 0; pointer-events: none; }
-.loader .ring {
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  position: relative;
-  background:
-    conic-gradient(var(--amber) calc(var(--p, 0) * 1%), rgba(243,236,224,0.08) 0);
-  display: grid; place-items: center;
-}
-.loader .ring::before {
-  content: "";
-  position: absolute; inset: 6px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-.loader .label {
-  position: relative;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--bone);
-}
-.loader-text {
+/* Subtle frame-loading pill — does not block the canvas */
+.frame-loader {
   position: absolute;
-  bottom: 28px;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bdr);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+          backdrop-filter: blur(16px) saturate(140%);
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--ash);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone);
+  transition: opacity .5s var(--easing), transform .5s var(--easing);
+  box-shadow: 0 12px 24px -10px rgba(0,0,0,0.5);
+}
+.frame-loader.hide {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+.frame-loader .fl-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+  animation: pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.frame-loader .fl-bar {
+  width: 64px; height: 2px;
+  background: rgba(243,236,224,0.10);
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.frame-loader .fl-bar-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ember), var(--amber));
+  box-shadow: 0 0 6px var(--amber);
+  transition: width .25s var(--easing);
+}
+.frame-loader .fl-count {
+  color: var(--amber-soft);
+  font-weight: 500;
 }
 
 /* Overlay headlines that fade in across scroll */
@@ -2084,14 +2098,12 @@ img { max-width: 100%; display: block; }
           </article>
         </div>
 
-        <!-- Loader -->
-        <div class="loader" id="loader">
-          <div style="display:grid; gap:10px; place-items:center;">
-            <div class="ring" id="loaderRing" style="--p: 0;">
-              <span class="label" id="loaderLabel">0%</span>
-            </div>
-            <div style="font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ash);">Preparing the cut · loading 192 frames</div>
-          </div>
+        <!-- Subtle loading pill (does not block canvas) -->
+        <div class="frame-loader" id="frameLoader">
+          <span class="fl-dot"></span>
+          <span>Streaming</span>
+          <div class="fl-bar"><div class="fl-bar-fill" id="loaderRing"></div></div>
+          <span class="fl-count" id="loaderLabel">0 / 192</span>
         </div>
       </div>
 
@@ -2623,18 +2635,20 @@ img { max-width: 100%; display: block; }
   let loaded = 0;
   let ready = false;
 
-  const loader = document.getElementById('loader');
+  const loader = document.getElementById('frameLoader');
   const loaderRing = document.getElementById('loaderRing');
   const loaderLabel = document.getElementById('loaderLabel');
 
   function updateLoader() {
     const pct = Math.round((loaded / FRAME_COUNT) * 100);
-    loaderRing.style.setProperty('--p', pct);
-    loaderLabel.textContent = pct + '%';
+    loaderRing.style.width = pct + '%';
+    loaderLabel.textContent = `${loaded} / ${FRAME_COUNT}`;
+    // Refresh canvas with whatever frame is now closest to the current scroll
+    // position — cheap, and shows progress as frames stream in.
+    drawFrame(lastFrame >= 0 ? lastFrame : 0);
     if (loaded === FRAME_COUNT) {
       ready = true;
       loader.classList.add('hide');
-      requestAnimationFrame(render); // initial draw with everything in
     }
   }
 
@@ -2665,10 +2679,26 @@ img { max-width: 100%; display: block; }
   resize();
   window.addEventListener('resize', () => { resize(); render(); });
 
+  // ---------- Frame lookup: ideal idx, or nearest loaded ----------
+  function isReady(img) {
+    return img && img.complete && img.naturalWidth > 0;
+  }
+  function nearestLoaded(idx) {
+    if (isReady(images[idx])) return images[idx];
+    // Search outward for the nearest loaded frame so scroll still animates
+    // smoothly while remaining frames stream in.
+    for (let d = 1; d < FRAME_COUNT; d++) {
+      const a = idx - d, b = idx + d;
+      if (a >= 0          && isReady(images[a])) return images[a];
+      if (b < FRAME_COUNT && isReady(images[b])) return images[b];
+    }
+    return null;
+  }
+
   // ---------- Frame draw (cover-fit) ----------
   function drawFrame(idx) {
-    const img = images[idx];
-    if (!img || !img.complete || img.naturalWidth === 0) return false;
+    const img = nearestLoaded(idx);
+    if (!img) return false;
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const r = iw / ih;
     const cr = cssW / cssH;
