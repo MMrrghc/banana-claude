@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>GROVE — Field Cabinet 01 / Solid Oak Camp Console</title>
+<meta name="description" content="A handcrafted solid-oak field cabinet that unfolds into a complete camp console. GROVE Atelier, edition 01." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  /* ---- Palette: warm midnight ---- */
+  --ink:        #08070a;   /* deepest base */
+  --char:       #0f0d0a;   /* page bg */
+  --surface:    #16130e;   /* mid surface */
+  --surface-2:  #1f1a13;   /* elevated */
+  --line:       rgba(214, 165, 94, 0.14);
+  --line-hi:    rgba(214, 165, 94, 0.32);
+
+  --amber:      #d6a55e;
+  --amber-soft: #ecc88a;
+  --ember:      #b8743a;
+  --moss:       #6b7558;
+  --rust:       #8a3f1f;
+
+  --cream:      #f3ece0;
+  --bone:       #d8d0c2;
+  --ash:        #8c8478;
+  --mute:       #5a544c;
+
+  /* ---- Type ---- */
+  --serif: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+  --sans:  "DM Sans", -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ---- Rhythm ---- */
+  --r-sm:  10px;
+  --r-md:  18px;
+  --r-lg:  28px;
+  --r-xl:  44px;
+
+  --glass-bg:   rgba(22, 19, 14, 0.55);
+  --glass-bg-2: rgba(22, 19, 14, 0.38);
+  --glass-bdr:  rgba(243, 236, 224, 0.08);
+
+  --easing: cubic-bezier(.2, .6, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--char); }
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--bone);
+  background: var(--char);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { max-width: 100%; display: block; }
+
+::selection { background: var(--amber); color: var(--ink); }
+
+/* ============================================================
+   Atmospheric background — layered radial glows + grain
+   ============================================================ */
+.atmos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 15% 12%, rgba(184, 116, 58, 0.18), transparent 70%),
+    radial-gradient(70% 60% at 88% 78%, rgba(107, 117, 88, 0.10), transparent 70%),
+    radial-gradient(40% 35% at 50% 50%, rgba(214, 165, 94, 0.06), transparent 80%),
+    linear-gradient(180deg, #0a0907 0%, #0f0d0a 40%, #08070a 100%);
+}
+.atmos::after {
+  /* SVG noise */
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.92  0 0 0 0 0.85  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+/* Vignette */
+.vignette {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(0,0,0,0.55) 100%);
+}
+
+/* ============================================================
+   Page shell + grid
+   ============================================================ */
+.page {
+  position: relative;
+  z-index: 2;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ============================================================
+   Top nav — frosted glass
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1420px, calc(100vw - 36px));
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bdr);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 1px 0 rgba(255, 240, 220, 0.04) inset,
+    0 30px 60px -30px rgba(0,0,0,0.5);
+}
+
+.brand {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+.brand .glyph {
+  width: 18px; height: 18px; border-radius: 4px;
+  background:
+    radial-gradient(60% 60% at 30% 30%, var(--amber-soft), var(--ember) 70%, var(--rust) 100%);
+  box-shadow: 0 0 18px rgba(214,165,94,0.45), inset 0 0 6px rgba(0,0,0,0.4);
+  transform: translateY(2px);
+}
+.brand small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ash);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex; justify-content: center; gap: 6px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--bone);
+  opacity: 0.78;
+  transition: opacity .25s var(--easing), background .25s var(--easing);
+}
+.nav-links a:hover { opacity: 1; background: rgba(243,236,224,0.05); }
+.nav-links a.active {
+  opacity: 1;
+  background: rgba(214,165,94,0.10);
+  color: var(--amber-soft);
+}
+
+.nav-right {
+  display: flex; justify-content: flex-end; gap: 10px; align-items: center;
+}
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--glass-bdr);
+  background: rgba(255,255,255,0.02);
+  color: var(--bone);
+  transition: transform .25s var(--easing), background .25s var(--easing);
+}
+.icon-btn:hover { background: rgba(214,165,94,0.10); transform: rotate(-8deg); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+.cta {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 18px 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--amber-soft), var(--amber) 60%, var(--ember));
+  color: #1a130a;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.35) inset,
+    0 -8px 14px -8px rgba(0,0,0,0.4) inset,
+    0 12px 30px -10px rgba(184,116,58,0.6);
+  transition: transform .2s var(--easing), filter .2s var(--easing);
+}
+.cta:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.cta .dot { width: 6px; height: 6px; border-radius: 50%; background: #1a130a; }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px 0 80px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: end;
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--amber);
+}
+.eyebrow .bar { width: 30px; height: 1px; background: var(--amber); opacity: 0.6; }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-weight: 360;
+  font-size: clamp(58px, 9vw, 138px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin: 22px 0 24px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+  color: var(--amber-soft);
+  font-weight: 320;
+}
+.hero h1 .stroke {
+  -webkit-text-stroke: 1px var(--bone);
+  color: transparent;
+}
+
+.hero .lede {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ash);
+}
+
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 32px;
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.hero-meta .m {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.hero-meta .m label {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--mute);
+}
+.hero-meta .m span {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--cream);
+  font-weight: 380;
+  letter-spacing: -0.01em;
+}
+
+/* Hero right column — small preview card with first frame */
+.hero-right {
+  position: relative;
+  align-self: stretch;
+  display: flex; flex-direction: column; gap: 18px;
+}
+.preview-card {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--glass-bdr);
+  background: var(--surface);
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,0.7);
+}
+.preview-card .ph {
+  position: absolute; inset: 0;
+  background-image: url("./frames/frame_0001.jpg");
+  background-size: cover; background-position: center;
+  filter: brightness(0.85) contrast(1.05) saturate(0.9);
+}
+.preview-card::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, transparent 40%, rgba(8,7,10,0.85) 100%),
+    radial-gradient(60% 40% at 70% 20%, rgba(214,165,94,0.16), transparent 70%);
+}
+.preview-card .tag {
+  position: absolute; top: 18px; left: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 11px 7px 9px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bdr);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.preview-card .tag .pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.7); }
+}
+.preview-card .caption {
+  position: absolute; left: 22px; right: 22px; bottom: 22px;
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 16px;
+}
+.preview-card .caption h4 {
+  font-family: var(--serif);
+  font-weight: 360;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--cream);
+}
+.preview-card .caption p {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ash);
+  max-width: 280px;
+}
+.preview-card .caption .play {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  transition: transform .25s var(--easing);
+}
+.preview-card .caption .play:hover { transform: scale(1.06); }
+
+/* Hero scroll hint */
+.scroll-hint {
+  position: absolute;
+  left: 0; bottom: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mute);
+  display: flex; align-items: center; gap: 14px;
+}
+.scroll-hint .line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, var(--mute), transparent);
+}
+
+/* ============================================================
+   Scroll-driven animation theatre
+   ============================================================ */
+.theatre {
+  position: relative;
+  /* total scroll distance — controls animation speed */
+  height: 540vh;
+  margin: 80px 0 0;
+}
+.theatre-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  padding: 100px 0 36px;
+  align-items: stretch;
+}
+
+/* Left — canvas stage */
+.stage {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--glass-bdr);
+  background:
+    radial-gradient(80% 60% at 50% 40%, #1c1812 0%, #0c0a08 80%);
+  box-shadow:
+    0 60px 120px -40px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.02) inset;
+}
+.stage canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+/* radial spotlight on top of canvas to bond product to background */
+.stage::after {
+  content: ""; position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 40% at 50% 55%, transparent 0%, rgba(8,7,10,0.0) 50%, rgba(8,7,10,0.55) 100%),
+    radial-gradient(35% 25% at 50% 45%, rgba(214,165,94,0.15), transparent 70%);
+  mix-blend-mode: normal;
+}
+
+/* loader overlay */
+.loader {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(8,7,10,0.7);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  z-index: 5;
+  transition: opacity .5s var(--easing);
+}
+.loader.hide { opacity: 0; pointer-events: none; }
+.loader .ring {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    conic-gradient(var(--amber) calc(var(--p, 0) * 1%), rgba(243,236,224,0.08) 0);
+  display: grid; place-items: center;
+}
+.loader .ring::before {
+  content: "";
+  position: absolute; inset: 6px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.loader .label {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--bone);
+}
+.loader-text {
+  position: absolute;
+  bottom: 28px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--ash);
+}
+
+/* Overlay headlines that fade in across scroll */
+.stage-overlay {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.stage-overlay .chap {
+  position: absolute;
+  left: 38px; right: 38px; bottom: 38px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s var(--easing), transform .5s var(--easing);
+}
+.stage-overlay .chap.on { opacity: 1; transform: translateY(0); }
+.stage-overlay .chap .num {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.stage-overlay .chap h3 {
+  font-family: var(--serif);
+  font-weight: 360;
+  font-size: clamp(28px, 3.6vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin: 0 0 8px;
+  max-width: 720px;
+}
+.stage-overlay .chap h3 em { font-style: italic; color: var(--amber-soft); }
+.stage-overlay .chap p {
+  font-size: 14px;
+  color: var(--ash);
+  max-width: 540px;
+  margin: 0;
+}
+
+/* Progress bar bottom-left */
+.stage-progress {
+  position: absolute; left: 38px; top: 38px; right: 38px;
+  display: flex; align-items: center; gap: 18px;
+  font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ash);
+}
+.stage-progress .bar {
+  flex: 1;
+  height: 1px;
+  background: rgba(243,236,224,0.10);
+  position: relative;
+}
+.stage-progress .bar::before {
+  content: "";
+  position: absolute; inset: 0 auto 0 0;
+  width: calc(var(--p, 0) * 1%);
+  background: linear-gradient(90deg, var(--ember), var(--amber));
+  box-shadow: 0 0 8px var(--amber);
+}
+.stage-progress .count { color: var(--amber-soft); }
+
+/* Right column — sticky frosted glass panels (button cards) */
+.side {
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: 0;
+}
+.glass {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-bdr);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+          backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 1px 0 rgba(255,240,220,0.05) inset,
+    0 30px 60px -30px rgba(0,0,0,0.6);
+}
+
+/* Chapter selector card */
+.chapters {
+  padding: 20px 18px 18px;
+}
+.chapters .lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chapters .lbl .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+.chap-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: var(--r-md);
+  transition: background .25s var(--easing);
+  cursor: pointer;
+}
+.chap-row:hover { background: rgba(243,236,224,0.04); }
+.chap-row + .chap-row { margin-top: 2px; }
+.chap-row.on { background: rgba(214,165,94,0.10); }
+.chap-row .n {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+.chap-row.on .n { color: var(--amber); }
+.chap-row .ti {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 380;
+  color: var(--bone);
+  letter-spacing: -0.005em;
+}
+.chap-row.on .ti { color: var(--cream); }
+.chap-row .ar {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: rgba(243,236,224,0.04);
+  color: var(--ash);
+  transition: background .25s var(--easing), color .25s var(--easing), transform .25s var(--easing);
+}
+.chap-row.on .ar {
+  background: var(--amber);
+  color: var(--ink);
+  transform: rotate(-45deg);
+}
+.chap-row .ar svg { width: 11px; height: 11px; }
+
+/* Stats card */
+.stats {
+  padding: 20px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.stats .s label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+.stats .s span {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--cream);
+  font-weight: 380;
+  letter-spacing: -0.01em;
+}
+.stats .s span em { font-style: italic; color: var(--amber-soft); }
+
+/* Reserve button card */
+.reserve {
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.reserve .price {
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.reserve .price .lbl {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ash);
+}
+.reserve .price .val {
+  font-family: var(--serif);
+  font-size: 30px; font-weight: 380;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+.reserve .price .val sup { font-size: 14px; color: var(--ash); margin-right: 3px; font-family: var(--mono); top: -10px; }
+.reserve .actions {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+}
+.reserve .actions .primary {
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--amber-soft), var(--amber) 60%, var(--ember));
+  color: #1a130a;
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  text-align: center;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.35) inset,
+    0 -8px 14px -8px rgba(0,0,0,0.4) inset,
+    0 14px 28px -12px rgba(184,116,58,0.55);
+  transition: transform .2s var(--easing);
+}
+.reserve .actions .primary:hover { transform: translateY(-1px); }
+.reserve .actions .secondary {
+  width: 44px; height: 44px;
+  border-radius: var(--r-md);
+  display: inline-grid; place-items: center;
+  background: rgba(243,236,224,0.04);
+  color: var(--bone);
+  border: 1px solid var(--glass-bdr);
+}
+.reserve .meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--mute);
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   Spec grid
+   ============================================================ */
+.section-head {
+  padding: 120px 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 320;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin: 12px 0 0;
+  max-width: 720px;
+}
+.section-head h2 em { font-style: italic; color: var(--amber-soft); }
+.section-head .right {
+  font-size: 15px; color: var(--ash); max-width: 460px;
+  padding-bottom: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  padding-bottom: 80px;
+}
+.card {
+  position: relative;
+  background: var(--glass-bg-2);
+  border: 1px solid var(--glass-bdr);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  transition: transform .35s var(--easing), border-color .35s var(--easing);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+.card .kicker {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 14px;
+  display: flex; gap: 10px; align-items: center;
+}
+.card .kicker .n {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: inline-grid; place-items: center;
+  color: var(--bone);
+  font-size: 10.5px;
+}
+.card h4 {
+  font-family: var(--serif);
+  font-weight: 380;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin: 4px 0 10px;
+}
+.card h4 em { font-style: italic; color: var(--amber-soft); }
+.card p {
+  font-size: 14px;
+  color: var(--ash);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.card.span-6 { grid-column: span 6; }
+.card.span-4 { grid-column: span 4; }
+.card.span-5 { grid-column: span 5; }
+.card.span-7 { grid-column: span 7; }
+.card.span-8 { grid-column: span 8; }
+.card.span-3 { grid-column: span 3; }
+.card.tall   { min-height: 280px; }
+
+.card.fig {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 280px;
+  background: var(--surface);
+}
+.card.fig .figure {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 320;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--amber-soft);
+  margin-bottom: 6px;
+}
+.card.fig .figure sup {
+  font-size: 0.3em;
+  vertical-align: super;
+  color: var(--amber);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  font-family: var(--mono);
+}
+
+.card.material {
+  background:
+    linear-gradient(160deg, rgba(184,116,58,0.18), transparent 60%),
+    var(--surface);
+}
+.card.material .swatch-row {
+  margin-top: 18px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.swatch {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-bdr);
+  background: rgba(8,7,10,0.4);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+}
+.swatch .chip {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Spec table card */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 36px;
+  align-content: start;
+}
+.specs .row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.specs .row .k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.specs .row .v {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--cream);
+}
+
+/* ============================================================
+   Field notes — editorial
+   ============================================================ */
+.field {
+  padding: 60px 0 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.field blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 320;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.18;
+  color: var(--cream);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.field blockquote::before {
+  content: "“";
+  font-family: var(--serif);
+  font-size: 1.4em;
+  line-height: 0;
+  vertical-align: -0.25em;
+  color: var(--amber);
+  margin-right: 4px;
+}
+.field .byline {
+  margin-top: 28px;
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ash);
+}
+.field .byline .av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background:
+    radial-gradient(60% 60% at 30% 30%, var(--amber-soft), var(--ember) 60%, var(--rust) 100%);
+}
+.field .notes {
+  display: grid; gap: 18px;
+}
+.field .note {
+  padding: 18px 20px;
+  background: var(--glass-bg-2);
+  border: 1px solid var(--glass-bdr);
+  border-radius: var(--r-md);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+}
+.field .note .when {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.field .note h5 {
+  font-family: var(--serif);
+  font-size: 19px; font-weight: 380; margin: 0 0 6px;
+  color: var(--cream);
+}
+.field .note p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ash);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 60px 0 80px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.foot .col label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+.foot .col a {
+  display: block;
+  font-size: 14px;
+  color: var(--bone);
+  padding: 4px 0;
+  opacity: 0.85;
+  transition: opacity .2s var(--easing);
+}
+.foot .col a:hover { opacity: 1; color: var(--amber-soft); }
+.foot .brand-col h5 {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 320;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin: 0 0 14px;
+}
+.foot .brand-col p {
+  font-size: 13.5px;
+  color: var(--ash);
+  max-width: 320px;
+}
+.foot .small {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+  display: flex; justify-content: space-between;
+}
+
+/* ============================================================
+   Responsive (compact)
+   ============================================================ */
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 120px; }
+  .preview-card { min-height: 360px; }
+  .theatre { height: 480vh; }
+  .theatre-stick { grid-template-columns: 1fr; gap: 14px; padding-top: 90px; }
+  .side { flex-direction: row; overflow-x: auto; }
+  .glass { min-width: 280px; }
+  .stage { min-height: 60vh; }
+  .section-head { grid-template-columns: 1fr; }
+  .grid .card.span-6,
+  .grid .card.span-4,
+  .grid .card.span-5,
+  .grid .card.span-7,
+  .grid .card.span-8,
+  .grid .card.span-3 { grid-column: span 12; }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .field { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .nav { grid-template-columns: 1fr auto; }
+  .hero h1 { font-size: 56px; }
+  .specs { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="atmos" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============================ NAV ============================ -->
+<nav class="nav" aria-label="Primary">
+  <div class="brand">
+    <span class="glyph" aria-hidden="true"></span>
+    <span>Grove</span>
+    <small>Atelier · Est. 2019</small>
+  </div>
+  <div class="nav-links">
+    <a href="#overview" class="active" data-section="overview">Overview</a>
+    <a href="#craft"    data-section="craft">Craft</a>
+    <a href="#deploy"   data-section="deploy">Deployment</a>
+    <a href="#specs"    data-section="specs">Specs</a>
+    <a href="#field"    data-section="field">Field Notes</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.3 11.2A2 2 0 0 1 15.7 21H8.3a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8a3 3 0 1 1 6 0"/></svg>
+    </button>
+    <a href="#reserve" class="cta">
+      <span class="dot"></span>
+      Reserve Edition 01
+    </a>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="overview">
+    <div class="hero-text">
+      <div class="eyebrow">
+        <span class="bar"></span>
+        Edition · 01 / 240 · Solid Oak
+      </div>
+      <h1>
+        Field<br/>
+        <em>Cabinet</em><br/>
+        <span class="stroke">unfolds.</span>
+      </h1>
+      <p class="lede">
+        A single solid-oak case, dovetailed and oil-finished, that opens
+        into a complete camp console — a workbench, a stove deck, a
+        lantern shelf, a place to write field notes by ember light.
+      </p>
+      <div class="hero-meta">
+        <div class="m"><label>Carry</label><span>9.4 <em style="color:var(--ash); font-family:var(--mono); font-size:13px;">kg</em></span></div>
+        <div class="m"><label>Deploy</label><span>22 <em style="color:var(--ash); font-family:var(--mono); font-size:13px;">sec</em></span></div>
+        <div class="m"><label>Joinery</label><span>32 <em style="color:var(--ash); font-family:var(--mono); font-size:13px;">dovetails</em></span></div>
+        <div class="m"><label>Hand-hours</label><span>48</span></div>
+      </div>
+      <div class="scroll-hint">
+        <span class="line"></span>
+        Scroll to unfold
+      </div>
+    </div>
+
+    <aside class="hero-right">
+      <div class="preview-card">
+        <div class="ph" aria-hidden="true"></div>
+        <div class="tag"><span class="pulse"></span>Live · Atelier 04</div>
+        <div class="caption">
+          <div>
+            <h4>The first<br/>opening cut.</h4>
+            <p>Hand-fitted brass hinges set into white-oak. Filmed in real time at 24 fps.</p>
+          </div>
+          <button class="play" aria-label="Play film">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ====================== SCROLL THEATRE ====================== -->
+  <section class="theatre" id="deploy">
+    <div class="theatre-stick">
+      <!-- Canvas stage -->
+      <div class="stage">
+        <canvas id="frameCanvas"></canvas>
+
+        <div class="stage-progress">
+          <span>Deployment</span>
+          <span class="bar" style="--p: 0"></span>
+          <span class="count" id="frameCount">001 / 192</span>
+        </div>
+
+        <div class="stage-overlay" id="overlays">
+          <article class="chap" data-range="0,0.18">
+            <div class="num">Phase 01 · Closed</div>
+            <h3>A single quiet <em>volume</em>.</h3>
+            <p>Sealed against rain. Strapped to the rack. Nothing announces what's inside.</p>
+          </article>
+          <article class="chap" data-range="0.18,0.4">
+            <div class="num">Phase 02 · First Hinge</div>
+            <h3>The lid rises on <em>brass.</em></h3>
+            <p>Counterweighted on each side so a tired hand can lift it with two fingers.</p>
+          </article>
+          <article class="chap" data-range="0.4,0.62">
+            <div class="num">Phase 03 · Wings Out</div>
+            <h3>Two side walls become the <em>workbench.</em></h3>
+            <p>Bird-mouthed joints lock by gravity. No hardware. No fasteners visible.</p>
+          </article>
+          <article class="chap" data-range="0.62,0.84">
+            <div class="num">Phase 04 · Console Set</div>
+            <h3>A camp kitchen, a desk, a <em>shelf for light.</em></h3>
+            <p>Three working levels. Burner cut-out on the right. Lantern arm on the left.</p>
+          </article>
+          <article class="chap" data-range="0.84,1.01">
+            <div class="num">Phase 05 · Ready</div>
+            <h3>Twenty-two <em>seconds.</em> That is all.</h3>
+            <p>One person, no instructions, from cinch-strap to coffee on the deck.</p>
+          </article>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader">
+          <div style="display:grid; gap:10px; place-items:center;">
+            <div class="ring" id="loaderRing" style="--p: 0;">
+              <span class="label" id="loaderLabel">0%</span>
+            </div>
+            <div style="font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ash);">Preparing the cut · loading 192 frames</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side — frosted glass panels -->
+      <aside class="side">
+        <!-- Chapters -->
+        <div class="glass chapters">
+          <div class="lbl"><span>Chapters</span><span class="dot"></span></div>
+          <div class="chap-row" data-target="0">
+            <div class="n">01</div>
+            <div class="ti">Closed</div>
+            <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+          <div class="chap-row" data-target="0.22">
+            <div class="n">02</div>
+            <div class="ti">First Hinge</div>
+            <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+          <div class="chap-row" data-target="0.48">
+            <div class="n">03</div>
+            <div class="ti">Wings Out</div>
+            <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+          <div class="chap-row" data-target="0.72">
+            <div class="n">04</div>
+            <div class="ti">Console Set</div>
+            <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+          <div class="chap-row" data-target="0.94">
+            <div class="n">05</div>
+            <div class="ti">Ready</div>
+            <div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          </div>
+        </div>
+
+        <!-- Live stats -->
+        <div class="glass stats">
+          <div class="s"><label>Frame</label><span id="liveFrame">001<em>/192</em></span></div>
+          <div class="s"><label>Elapsed</label><span id="liveTime">0.00<em>s</em></span></div>
+          <div class="s"><label>Phase</label><span id="livePhase"><em>Closed</em></span></div>
+          <div class="s"><label>Progress</label><span id="liveProg">0<em>%</em></span></div>
+        </div>
+
+        <!-- Reserve -->
+        <div class="glass reserve" id="reserve">
+          <div class="price">
+            <div class="lbl">Edition 01</div>
+            <div class="val"><sup>$</sup>2,480</div>
+          </div>
+          <div class="actions">
+            <a class="primary" href="#reserve">Reserve a slot</a>
+            <button class="secondary" aria-label="Add to bag">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.3 11.2A2 2 0 0 1 15.7 21H8.3a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8a3 3 0 1 1 6 0"/></svg>
+            </button>
+          </div>
+          <div class="meta">240 made · 67 reserved · ships winter '26</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ SPECS ============================ -->
+  <section id="craft">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="bar"></span>02 · The Cabinet</div>
+        <h2>Cut once.<br/>Carried <em>a lifetime.</em></h2>
+      </div>
+      <div class="right">
+        Each Field Cabinet is built by a single maker, start to finish.
+        No assembly line. No two grains alike. The case is signed and
+        dated on the underside of the lower shelf.
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card material span-5 tall">
+        <div class="kicker"><span class="n">01</span> Material</div>
+        <h4>Quartersawn <em>white oak</em>, slow-grown.</h4>
+        <p>
+          Pulled from a single beam per cabinet so the grain wraps around
+          the case rather than meeting at a seam. Finished with three
+          coats of hard-wax oil — no varnish, no plastic film.
+        </p>
+        <div class="swatch-row">
+          <span class="swatch"><span class="chip" style="background:#caa676;"></span>Honey 03</span>
+          <span class="swatch"><span class="chip" style="background:#7a5536;"></span>Ember 07</span>
+          <span class="swatch"><span class="chip" style="background:#2b211a;"></span>Ink 11</span>
+        </div>
+      </div>
+
+      <div class="card fig span-3 tall">
+        <div class="kicker"><span class="n">02</span> Joinery</div>
+        <div class="figure">32<sup>DT</sup></div>
+        <h4 style="margin:0;">Hand-cut <em>dovetails</em></h4>
+        <p>Each corner takes two and a half hours. No screws on the visible faces.</p>
+      </div>
+
+      <div class="card fig span-4 tall">
+        <div class="kicker"><span class="n">03</span> Hand-hours</div>
+        <div class="figure">48<sup>HRS</sup></div>
+        <h4 style="margin:0;">Per cabinet</h4>
+        <p>Including sanding to 320 grit, oil cure, brass-fitting, and the final field-deploy test on a stone bench behind the atelier.</p>
+      </div>
+
+      <div class="card span-7">
+        <div class="kicker"><span class="n">04</span> Hardware</div>
+        <h4>Sand-cast <em>marine brass</em>, set by hand.</h4>
+        <p>Each hinge is cast from recycled boat fittings sourced from a yard in Bremen, then filed and burnished in the atelier. They patina; they do not rust.</p>
+        <div class="swatch-row" style="margin-top:22px;">
+          <span class="swatch"><span class="chip" style="background:#b88a3e;"></span>Brass — Bremen</span>
+          <span class="swatch"><span class="chip" style="background:#8c6a3a;"></span>Brass — Aged</span>
+          <span class="swatch"><span class="chip" style="background:#3a3530;"></span>Steel — Tool</span>
+        </div>
+      </div>
+
+      <div class="card span-5">
+        <div class="kicker"><span class="n">05</span> Field Spec</div>
+        <h4>Numbers, briefly.</h4>
+        <div class="specs" style="margin-top:18px;">
+          <div class="row"><span class="k">Closed</span><span class="v">62 × 38 × 24 cm</span></div>
+          <div class="row"><span class="k">Open</span><span class="v">128 × 38 × 92 cm</span></div>
+          <div class="row"><span class="k">Mass</span><span class="v">9.4 kg</span></div>
+          <div class="row"><span class="k">Load</span><span class="v">42 kg deck</span></div>
+          <div class="row"><span class="k">Finish</span><span class="v">Hard-wax oil</span></div>
+          <div class="row"><span class="k">Origin</span><span class="v">Atelier 04, Porto</span></div>
+        </div>
+      </div>
+
+      <div class="card span-12" style="padding: 36px 40px;">
+        <div class="kicker"><span class="n">06</span> Guarantee</div>
+        <h4 style="font-size: 34px; max-width: 720px;">
+          Re-finished, re-fit, re-oiled — <em>at any age, for free.</em>
+        </h4>
+        <p style="max-width: 640px; margin-top: 12px;">
+          Send a Field Cabinet back to the atelier ten or thirty years from now and we will refit the brass, re-cut a worn dovetail if one ever loosens, and return it with a second signature beside the first.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FIELD NOTES ============================ -->
+  <section class="field" id="field">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>03 · Field Notes</div>
+      <blockquote>
+        I carried the cabinet up to the ridge, set it on a flat stone, and
+        opened it once. By the time the kettle was on, the sun had moved a
+        finger's width. It is the most quietly competent object I own.”
+      </blockquote>
+      <div class="byline">
+        <div class="av" aria-hidden="true"></div>
+        Linnea S. · Issue 04 · Föroyar
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note">
+        <div class="when">Autumn '25 · Atelier visit</div>
+        <h5>The bench where every cabinet is signed.</h5>
+        <p>A stone slab behind the workshop, taken from the old riverbed. Every Field Cabinet sits here for one night before it ships.</p>
+      </div>
+      <div class="note">
+        <div class="when">Winter '25 · Material trip</div>
+        <h5>Walking out a beam of Bavarian oak.</h5>
+        <p>One beam per cabinet. The grain has to wrap. Reading the tree before the saw makes the joinery later possible.</p>
+      </div>
+      <div class="note">
+        <div class="when">Spring '26 · Edition 01 begins</div>
+        <h5>The first forty cabinets are now in cut.</h5>
+        <p>Reserve list opens at edition 02 / 240. Each carries a hand-inked card with the maker's initial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="foot" id="specs">
+    <div class="col brand-col">
+      <h5><em>Grove</em> Atelier</h5>
+      <p>Made slowly in a riverside workshop in Porto, since 2019. Solid wood, brass, and patience.</p>
+    </div>
+    <div class="col">
+      <label>The Cabinet</label>
+      <a href="#">Overview</a>
+      <a href="#">Materials</a>
+      <a href="#">Deployment film</a>
+      <a href="#">Reserve list</a>
+    </div>
+    <div class="col">
+      <label>Atelier</label>
+      <a href="#">Visit</a>
+      <a href="#">Editions</a>
+      <a href="#">Repair &amp; refit</a>
+      <a href="#">Journal</a>
+    </div>
+    <div class="col">
+      <label>Contact</label>
+      <a href="#">atelier@grove.studio</a>
+      <a href="#">Rua de São Roque · Porto</a>
+      <a href="#">Newsletter</a>
+    </div>
+    <div class="small">
+      <span>© 2026 Grove Atelier · All rights, all wrongs, reserved.</span>
+      <span>Edition 01 — 192 frames · 24 fps · filmed at the bench</span>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ============================ SCRIPT ============================ -->
+<script>
+(() => {
+  // ---------- Frame loading ----------
+  const FRAME_COUNT = 192;
+  const pad = (n) => String(n).padStart(4, '0');
+  const frameUrl = (i) => `./frames/frame_${pad(i + 1)}.jpg`;
+
+  const images = new Array(FRAME_COUNT);
+  let loaded = 0;
+  let ready = false;
+
+  const loader = document.getElementById('loader');
+  const loaderRing = document.getElementById('loaderRing');
+  const loaderLabel = document.getElementById('loaderLabel');
+
+  function updateLoader() {
+    const pct = Math.round((loaded / FRAME_COUNT) * 100);
+    loaderRing.style.setProperty('--p', pct);
+    loaderLabel.textContent = pct + '%';
+    if (loaded === FRAME_COUNT) {
+      ready = true;
+      loader.classList.add('hide');
+      requestAnimationFrame(render); // initial draw with everything in
+    }
+  }
+
+  // Preload — fire all requests, browser will queue.
+  for (let i = 0; i < FRAME_COUNT; i++) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload  = () => { loaded++; updateLoader(); };
+    img.onerror = () => { loaded++; updateLoader(); };
+    img.src = frameUrl(i);
+    images[i] = img;
+  }
+
+  // ---------- Canvas setup ----------
+  const canvas = document.getElementById('frameCanvas');
+  const ctx = canvas.getContext('2d');
+  let cssW = 0, cssH = 0, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    cssW = rect.width;
+    cssH = rect.height;
+    canvas.width  = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); render(); });
+
+  // ---------- Frame draw (cover-fit) ----------
+  function drawFrame(idx) {
+    const img = images[idx];
+    if (!img || !img.complete || img.naturalWidth === 0) return false;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const r = iw / ih;
+    const cr = cssW / cssH;
+    let dw, dh;
+    if (cr > r) { dw = cssW; dh = cssW / r; }
+    else        { dh = cssH; dw = cssH * r; }
+    const dx = (cssW - dw) / 2;
+    const dy = (cssH - dh) / 2;
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.drawImage(img, dx, dy, dw, dh);
+    return true;
+  }
+
+  // ---------- Scroll → frame mapping ----------
+  const theatre = document.querySelector('.theatre');
+  const stick   = document.querySelector('.theatre-stick');
+  const progEl  = document.querySelector('.stage-progress .bar');
+  const frameLabel = document.getElementById('frameCount');
+  const liveFrame  = document.getElementById('liveFrame');
+  const liveProg   = document.getElementById('liveProg');
+  const liveTime   = document.getElementById('liveTime');
+  const livePhase  = document.getElementById('livePhase');
+  const overlays   = Array.from(document.querySelectorAll('#overlays .chap'));
+  const chapRows   = Array.from(document.querySelectorAll('.chap-row'));
+
+  const phaseLabels = ['Closed', 'First Hinge', 'Wings Out', 'Console Set', 'Ready'];
+  function phaseFor(p) {
+    if (p < 0.18) return 0;
+    if (p < 0.40) return 1;
+    if (p < 0.62) return 2;
+    if (p < 0.84) return 3;
+    return 4;
+  }
+
+  let lastFrame = -1;
+  let progress = 0;
+
+  function getProgress() {
+    const rect = theatre.getBoundingClientRect();
+    // total scroll range = section height - viewport
+    const range = theatre.offsetHeight - window.innerHeight;
+    const passed = Math.min(Math.max(-rect.top, 0), range);
+    return range > 0 ? passed / range : 0;
+  }
+
+  function render() {
+    progress = getProgress();
+    const eased = progress; // linear feels right for product reveal
+    const idx = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(eased * (FRAME_COUNT - 1))));
+
+    if (idx !== lastFrame) {
+      const drew = drawFrame(idx);
+      if (drew) lastFrame = idx;
+
+      const pctRound = Math.round(progress * 100);
+      progEl.style.setProperty('--p', pctRound);
+      const tag = `${pad(idx + 1).replace(/^0+/,'') || '0'} / 192`;
+      frameLabel.textContent = `${pad(idx + 1)} / 192`;
+      liveFrame.innerHTML  = `${pad(idx + 1)}<em>/192</em>`;
+      liveProg.innerHTML   = `${pctRound}<em>%</em>`;
+      liveTime.innerHTML   = `${(idx / 24).toFixed(2)}<em>s</em>`;
+
+      const ph = phaseFor(progress);
+      livePhase.innerHTML  = `<em>${phaseLabels[ph]}</em>`;
+
+      // Overlay chapters
+      overlays.forEach(el => {
+        const [a, b] = el.dataset.range.split(',').map(parseFloat);
+        el.classList.toggle('on', progress >= a && progress < b);
+      });
+      // Side chapter rows
+      chapRows.forEach((row, i) => row.classList.toggle('on', i === ph));
+    }
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { render(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Chapter click → smooth scroll
+  chapRows.forEach((row) => {
+    row.addEventListener('click', () => {
+      const t = parseFloat(row.dataset.target);
+      const range = theatre.offsetHeight - window.innerHeight;
+      const top = theatre.offsetTop + t * range;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // Nav-link active state by section
+  const sections = ['overview', 'deploy', 'craft', 'field', 'specs']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  // Initial draw fallback (if loader takes a while, show first cached frame)
+  const firstImg = new Image();
+  firstImg.src = frameUrl(0);
+  firstImg.onload = () => {
+    if (!ready) {
+      images[0] = firstImg;
+      requestAnimationFrame(() => drawFrame(0));
+    }
+  };
+})();
+</script>
+</body>
+</html>

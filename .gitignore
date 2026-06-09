@@ -1,0 +1,16 @@
+# Source media — already processed into frames/ and products/
+Flow/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
